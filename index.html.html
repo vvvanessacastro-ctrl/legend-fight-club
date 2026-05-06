@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase de Cortesía – Legend Fight Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #CC2222;
+    --gold-light: #E03333;
+    --dark: #0a0a0a;
+    --darker: #050505;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: rgba(204,34,34,0.2);
+    --border-hover: rgba(204,34,34,0.5);
+    --text: #f0ece0;
+    --text-muted: #888;
+    --red: #CC2222;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--darker);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(204,34,34,0.07) 0%, transparent 70%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 40px,
+        rgba(204,34,34,0.03) 40px,
+        rgba(204,34,34,0.03) 41px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(204,34,34,0.03) 40px,
+        rgba(204,34,34,0.03) 41px
+      );
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 14vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: #fff;
+    animation: fadeDown 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    display: block;
+    -webkit-text-stroke: 1.5px var(--gold);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    margin-top: 24px;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 400;
+    color: var(--text-muted);
+    max-width: 540px;
+    animation: fadeDown 0.7s ease 0.2s both;
+  }
+
+  .hero-tagline strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .hero-divider {
+    margin: 48px auto 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: fadeDown 0.7s ease 0.3s both;
+  }
+
+  .scroll-cta {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeDown 0.7s ease 0.4s both;
+  }
+
+  .scroll-cta span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.4s ease infinite;
+  }
+
+  /* ── DISCIPLINES BAR ── */
+  .disciplines {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 0 20px 60px;
+  }
+
+  .disc-tag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    transition: all 0.2s;
+  }
+
+  .disc-tag.active {
+    background: var(--gold);
+    color: var(--darker);
+    border-color: var(--gold);
+  }
+
+  /* ── FORM SECTION ── */
+  .form-section {
+    padding: 20px 20px 80px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 54px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 40px;
+  }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* STEP GROUPS */
+  .form-group {
+    margin-bottom: 28px;
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  label .req {
+    color: var(--red);
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--darker);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+
+  input[type="text"]::placeholder,
+  input[type="tel"]::placeholder,
+  input[type="number"]::placeholder,
+  textarea::placeholder {
+    color: #444;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    background: #0d0d0d;
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    pointer-events: none;
+    font-size: 14px;
+  }
+
+  select option {
+    background: #111;
+    color: var(--text);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* RADIO / CHECKBOX GROUPS */
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-group.inline, .check-group.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .radio-option, .check-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--darker);
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+
+  .radio-option:hover, .check-option:hover {
+    border-color: var(--border-hover);
+    background: #0d0d0d;
+  }
+
+  .radio-option input, .check-option input {
+    display: none;
+  }
+
+  .radio-custom, .check-custom {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--text-muted);
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .radio-custom { border-radius: 50%; }
+
+  .radio-option.selected, .check-option.selected {
+    border-color: var(--gold);
+    background: rgba(204,34,34,0.06);
+  }
+
+  .radio-option.selected .radio-custom,
+  .check-option.selected .check-custom {
+    border-color: var(--gold);
+  }
+
+  .radio-option.selected .radio-custom::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .check-option.selected .check-custom::after {
+    content: '✓';
+    position: absolute;
+    top: -1px; left: 2px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .radio-label, .check-label {
+    font-size: 14px;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  /* REFERIDO FIELD */
+  .referido-field {
+    display: none;
+    margin-top: 10px;
+  }
+
+  .referido-field.visible {
+    display: block;
+  }
+
+  /* HORARIO */
+  .horario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* SEPARATOR */
+  .form-separator {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: rgba(204,34,34,0.06);
+    border: 1px solid rgba(204,34,34,0.25);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .disclaimer::before {
+    content: '!';
+    position: absolute;
+    top: -1px; left: -1px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .disclaimer p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #aaa;
+  }
+
+  .disclaimer strong { color: var(--text); }
+
+  .accept-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 32px;
+    cursor: pointer;
+  }
+
+  .accept-box {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--border-hover);
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .accept-box.checked {
+    border-color: var(--gold);
+  }
+
+  .accept-box.checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px; left: 2px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .accept-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* SUBMIT BUTTON */
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--darker);
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 18px 40px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-submit:hover { background: var(--gold-light); }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit:disabled {
+    background: #444;
+    color: #777;
+    cursor: not-allowed;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 32px;
+    color: var(--gold);
+  }
+
+  .success-screen h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .success-screen p {
+    color: var(--text-muted);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ERROR */
+  .field-error {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .input-error {
+    border-color: var(--red) !important;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50%       { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 520px) {
+    .form-card { padding: 32px 20px; }
+    .horario-grid { grid-template-columns: 1fr; }
+    .radio-group.inline { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-badge">Academia de Artes Marciales Mixtas</div>
+  <h1>LEGEND<span>FIGHT CLUB</span></h1>
+  <p class="hero-tagline">
+    Tu primera clase es <strong>completamente gratis</strong>.<br>
+    Ven, entrena y descubre de qué estás hecho.
+  </p>
+  <div class="hero-divider"></div>
+  <div class="scroll-cta">
+    <span>Regístrate aquí</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ══ DISCIPLINES ══ -->
+<div class="disciplines">
+  <div class="disc-tag active">Kickboxing</div>
+  <div class="disc-tag">Boxeo</div>
+  <div class="disc-tag">Jiu Jitsu</div>
+  <div class="disc-tag">MMA</div>
+</div>
+
+<!-- ══ FORM ══ -->
+<section class="form-section">
+  <p class="section-label">Clase Gratuita</p>
+  <h2 class="section-title">AGENDA TU CORTESÍA</h2>
+
+  <div class="form-card" id="formCard">
+    <form id="mainForm" novalidate>
+
+      <!-- 1. NOMBRE -->
+      <div class="form-group">
+        <label>Nombre completo <span class="req">*</span></label>
+        <input type="text" id="nombre" placeholder="Ej. Carlos Rodríguez" required>
+      </div>
+
+      <!-- 2. CELULAR -->
+      <div class="form-group">
+        <label>Número de celular <span class="req">*</span></label>
+        <input type="tel" id="celular" placeholder="Ej. 3001234567" required>
+      </div>
+
+      <!-- 3. EDAD -->
+      <div class="form-group">
+        <label>Edad <span class="req">*</span></label>
+        <input type="number" id="edad" min="5" max="99" placeholder="Ej. 28" required>
+      </div>
+
+      <!-- 4. SEDE -->
+      <div class="form-group">
+        <label>Sede <span class="req">*</span></label>
+        <div class="radio-group inline" id="sede">
+          <label class="radio-option" onclick="selectRadio(this,'sede')">
+            <input type="radio" name="sede" value="Colina">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Colina</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'sede')">
+            <input type="radio" name="sede" value="Suba">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Suba</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'sede')">
+            <input type="radio" name="sede" value="Calle 185">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Calle 185</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 5. CLASE -->
+      <div class="form-group">
+        <label>¿Qué clase vas a tomar? <span class="req">*</span></label>
+        <div class="radio-group inline" id="clase">
+          <label class="radio-option" onclick="selectRadio(this,'clase')">
+            <input type="radio" name="clase" value="Kickboxing">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Kickboxing</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'clase')">
+            <input type="radio" name="clase" value="Boxeo">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Boxeo</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'clase')">
+            <input type="radio" name="sede" name="clase" value="Jiu Jitsu">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Jiu Jitsu</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'clase')">
+            <input type="radio" name="clase" value="MMA">
+            <div class="radio-custom"></div>
+            <span class="radio-label">MMA</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 6. HORARIO -->
+      <div class="form-group">
+        <label>Horario de cortesía <span class="req">*</span></label>
+        <div class="horario-grid">
+          <div class="select-wrap">
+            <select id="horarioDia">
+              <option value="" disabled selected>Día</option>
+              <option>Lunes</option>
+              <option>Martes</option>
+              <option>Miércoles</option>
+              <option>Jueves</option>
+              <option>Viernes</option>
+              <option>Sábado</option>
+              <option>Domingo</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="horarioHora">
+              <option value="" disabled selected>Hora</option>
+              <option>6:00 AM</option>
+              <option>7:00 AM</option>
+              <option>8:00 AM</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+              <option>6:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. ASESOR -->
+      <div class="form-group">
+        <label>¿Quién te atendió? <span class="req">*</span></label>
+        <div class="radio-group inline" id="asesor">
+          <label class="radio-option" onclick="selectRadio(this,'asesor')">
+            <input type="radio" name="asesor" value="Vanessa">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Vanessa</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'asesor')">
+            <input type="radio" name="asesor" value="Martha">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Martha</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'asesor')">
+            <input type="radio" name="asesor" value="Mateo">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Mateo</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'asesor')">
+            <input type="radio" name="asesor" value="Mauricio">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Mauricio</span>
+          </label>
+        </div>
+      </div>
+
+      <hr class="form-separator">
+
+      <!-- 8. CÓMO NOS CONOCISTE -->
+      <div class="form-group">
+        <label>¿Cómo nos conociste? <span class="req">*</span></label>
+        <div class="radio-group" id="origen">
+          <label class="radio-option" onclick="selectRadio(this,'origen')">
+            <input type="radio" name="origen" value="Instagram">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Instagram</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'origen')">
+            <input type="radio" name="origen" value="WhatsApp">
+            <div class="radio-custom"></div>
+            <span class="radio-label">WhatsApp</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'origen')">
+            <input type="radio" name="origen" value="Pasé presencialmente">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Pasé presencialmente</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'origen')">
+            <input type="radio" name="origen" value="Publicidad">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Publicidad</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'origen');" id="referidoOption">
+            <input type="radio" name="origen" value="Referido">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Referido / me lo recomendaron</span>
+          </label>
+        </div>
+        <div class="referido-field" id="referidoField">
+          <input type="text" id="referidoNombre" placeholder="Nombre de quien te recomendó">
+        </div>
+      </div>
+
+      <!-- 9. ¿YA HAS ENTRENADO? -->
+      <div class="form-group">
+        <label>¿Ya has entrenado artes marciales antes? <span class="req">*</span></label>
+        <div class="radio-group inline" id="entrenado">
+          <label class="radio-option" onclick="selectRadio(this,'entrenado')">
+            <input type="radio" name="entrenado" value="Sí">
+            <div class="radio-custom"></div>
+            <span class="radio-label">Sí</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this,'entrenado')">
+            <input type="radio" name="entrenado" value="No, es mi primera vez">
+            <div class="radio-custom"></div>
+            <span class="radio-label">No, es mi primera vez</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 10. CONDICIÓN FÍSICA -->
+      <div class="form-group">
+        <label>¿Tienes alguna condición física que debamos saber?</label>
+        <textarea id="condicion" placeholder="Ej. lesión en rodilla, problemas de columna... (opcional)"></textarea>
+      </div>
+
+      <hr class="form-separator">
+
+      <!-- DISCLAIMER -->
+      <div class="disclaimer">
+        <p>
+          <strong>Exención de responsabilidad.</strong> Al participar en la clase de cortesía de Legend Fight Club, el estudiante declara conocer los riesgos inherentes a la práctica de artes marciales y actividades de contacto. Legend Fight Club, sus entrenadores y personal no serán responsables por lesiones, accidentes o daños que puedan ocurrir durante la sesión gratuita, siempre que estos no sean consecuencia de negligencia grave. Se recomienda consultar a un médico antes de realizar actividad física si se tienen condiciones de salud preexistentes. La participación implica la aceptación total de estas condiciones.
+        </p>
+      </div>
+
+      <div class="accept-row" onclick="toggleAccept()">
+        <div class="accept-box" id="acceptBox"></div>
+        <p class="accept-text">He leído y acepto los términos y la exención de responsabilidad. Entiendo que la práctica de artes marciales implica riesgos físicos y asumo mi participación de manera voluntaria.</p>
+      </div>
+
+      <!-- SUBMIT -->
+      <button type="submit" class="btn-submit" id="btnSubmit" disabled>
+        RESERVAR MI CLASE GRATUITA
+      </button>
+
+      <p style="text-align:center; margin-top:16px; font-size:12px; color:#555;">
+        Te contactaremos para confirmar tu horario. No se requiere tarjeta de crédito.
+      </p>
+
+    </form>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <h2>¡LISTO, LEYENDA!</h2>
+    <p>Tu clase de cortesía fue registrada. Pronto nos comunicaremos contigo para confirmar todos los detalles.<br><br>
+    <strong style="color: var(--gold);">Legend Fight Club</strong> te espera en el tatami.</p>
+  </div>
+
+</section>
+
+<footer>
+  <strong>LEGEND FIGHT CLUB</strong> &nbsp;·&nbsp; Colina &nbsp;·&nbsp; Suba &nbsp;·&nbsp; Calle 185<br>
+  <span style="margin-top:8px; display:block;">© 2025 Todos los derechos reservados</span>
+</footer>
+
+<script>
+// ── RADIO SELECTION ──
+const radioState = {};
+
+function selectRadio(labelEl, groupName) {
+  const group = document.getElementById(groupName) || document.querySelector('[id="' + groupName + '"]');
+  const allOptions = document.querySelectorAll('[name="' + groupName + '"]');
+
+  document.querySelectorAll('#' + groupName + ' .radio-option').forEach(opt => opt.classList.remove('selected'));
+  labelEl.classList.add('selected');
+
+  const radio = labelEl.querySelector('input[type="radio"]');
+  if (radio) {
+    radio.checked = true;
+    radioState[groupName] = radio.value;
+  }
+
+  if (groupName === 'origen') {
+    const val = labelEl.querySelector('input').value;
+    const field = document.getElementById('referidoField');
+    if (val === 'Referido') {
+      field.classList.add('visible');
+    } else {
+      field.classList.remove('visible');
+    }
+  }
+}
+
+// ── ACCEPT TOGGLE ──
+let accepted = false;
+function toggleAccept() {
+  accepted = !accepted;
+  document.getElementById('acceptBox').classList.toggle('checked', accepted);
+  document.getElementById('btnSubmit').disabled = !accepted;
+}
+
+// ── VALIDATE ──
+function getVal(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+function validate() {
+  let valid = true;
+
+  const fields = ['nombre','celular','edad'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('input-error');
+    if (!el.value.trim()) { el.classList.add('input-error'); valid = false; }
+  });
+
+  const requiredRadios = ['sede','clase','asesor','origen','entrenado'];
+  requiredRadios.forEach(g => {
+    if (!radioState[g]) valid = false;
+  });
+
+  if (!getVal('horarioDia')) valid = false;
+  if (!getVal('horarioHora')) valid = false;
+
+  return valid;
+}
+
+// ── SUBMIT ──
+document.getElementById('mainForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (!validate()) {
+    alert('Por favor completa todos los campos obligatorios antes de continuar.');
+    return;
+  }
+
+  const btn = document.getElementById('btnSubmit');
+  btn.textContent = 'ENVIANDO...';
+  btn.disabled = true;
+
+  const origen = radioState['origen'] === 'Referido'
+    ? 'Referido: ' + (getVal('referidoNombre') || 'Sin nombre')
+    : radioState['origen'];
+
+  const payload = {
+    timestamp: new Date().toLocaleString('es-CO', {timeZone:'America/Bogota'}),
+    nombre: getVal('nombre'),
+    celular: getVal('celular'),
+    edad: getVal('edad'),
+    sede: radioState['sede'] || '',
+    clase: radioState['clase'] || '',
+    horario: (getVal('horarioDia') + ' ' + getVal('horarioHora')),
+    asesor: radioState['asesor'] || '',
+    origen: origen,
+    entrenado: radioState['entrenado'] || '',
+    condicion: getVal('condicion') || 'Ninguna'
+  };
+
+  // ── GOOGLE APPS SCRIPT URL ──
+  // Reemplaza la URL de abajo con tu URL de Apps Script Web App
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlZoie7bUKd4vC-pHbgrnOPxd0gTvmwtFxKwLlipJuTlVX_LpwWMgb8Ap5ofNCEXYB/exec';
+
+  try {
+    if (SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbwlZoie7bUKd4vC-pHbgrnOPxd0gTvmwtFxKwLlipJuTlVX_LpwWMgb8Ap5ofNCEXYB/exec') {
+      // MODO DEMO: simula éxito
+      console.log('Datos que se enviarían:', payload);
+      await new Promise(r => setTimeout(r, 1200));
+    } else {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    document.getElementById('formCard').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (err) {
+    alert('Hubo un problema al enviar. Por favor intenta de nuevo.');
+    btn.textContent = 'RESERVAR MI CLASE GRATUITA';
+    btn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
